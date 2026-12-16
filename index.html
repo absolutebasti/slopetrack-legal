@@ -11,11 +11,17 @@
 </script>
 <title>SlopeTrack – Ski-Tracker für iPhone, Apple Watch und Android</title>
 <meta name="description" content="Top-Speed, Höhenmeter und Abfahrten – automatisch aufgezeichnet. Dazu Pistenpläne für über 4.000 Skigebiete, Tagesduelle und Ranglisten mit Freunden.">
+<link rel="canonical" href="https://slopetrack.torchtechnology.de/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="SlopeTrack">
 <meta property="og:url" content="https://slopetrack.torchtechnology.de/">
 <meta property="og:title" content="SlopeTrack – Tracke jede Abfahrt.">
 <meta property="og:description" content="Top-Speed, Höhenmeter und Abfahrten – automatisch aufgezeichnet. Und am Abend siehst du, wer von euch am schnellsten war.">
 <meta property="og:image" content="https://slopetrack.torchtechnology.de/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -65,7 +71,16 @@ video.fill.on{opacity:1}
 .links a{display:block;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:500;line-height:20px;color:rgba(255,255,255,.86);text-decoration:none;transition:background .2s ease,color .2s ease}
 .links a:hover{background:rgba(255,255,255,.12);color:#fff}
 .tools{display:flex;align-items:center;gap:8px;margin-left:auto}
-.tools .lang{display:none;height:36px;min-width:36px;padding:0 10px;border:1px solid rgba(255,255,255,.26);border-radius:999px;background:none;color:#fff;font:600 13px/1 -apple-system,BlinkMacSystemFont,Inter,sans-serif;cursor:pointer}
+/* Language: the button shows the current language, the menu offers both (founder 2026-10-25: never a toggle naming the other one). */
+.sprache{display:none;position:relative}
+.sprache summary{display:flex;align-items:center;justify-content:center;gap:5px;height:36px;min-width:36px;padding:0 10px;border:1px solid rgba(255,255,255,.26);border-radius:999px;color:#fff;font:600 13px/1 -apple-system,BlinkMacSystemFont,Inter,sans-serif;list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.sprache summary::-webkit-details-marker{display:none}
+.sprache summary svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.sprache[open] summary svg{transform:rotate(180deg)}
+.sprache-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:168px;padding:6px;border:1px solid var(--hair);border-radius:14px;background:var(--card);box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.sprache-menu button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--paper);font:500 15px/1 -apple-system,BlinkMacSystemFont,Inter,sans-serif;text-align:left;cursor:pointer}
+.sprache-menu button:hover{background:rgba(255,255,255,.07)}
+.sprache-menu button[aria-current="true"]:after,.menu .seg button[aria-current="true"]:before{content:"";width:12px;height:7px;margin:-4px 2px 0 12px;border:solid var(--accent);border-width:0 0 2px 2px;transform:rotate(-45deg)}
 /* 44 px touch target; the negative margin puts the icon itself on the page edge. */
 .burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-13px;padding:0;border:0;background:none;color:#fff;cursor:pointer}
 .burger svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none}
@@ -75,9 +90,13 @@ video.fill.on{opacity:1}
 .nav.staged .cta{display:inline-flex}
 .menu{display:none;max-height:calc(100vh - var(--bar));max-height:calc(100svh - var(--bar));overflow-y:auto;margin:0;padding:0 var(--gutter) 16px;list-style:none}
 .nav.open .menu{display:block}
-.menu a:not(.menu-get),.menu .lang{display:block;width:100%;padding:13px 0;border:0;border-top:1px solid var(--hair);background:none;color:var(--paper);font:inherit;font-size:17px;line-height:24px;text-align:left;text-decoration:none;cursor:pointer}
+.menu a:not(.menu-get),.menu .row{display:block;width:100%;padding:13px 0;border:0;border-top:1px solid var(--hair);background:none;color:var(--paper);font:inherit;font-size:17px;line-height:24px;text-align:left;text-decoration:none;cursor:pointer}
 .menu li:first-child a{border-top:0}
-.menu .lang{color:var(--muted)}
+.menu .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;color:var(--muted);cursor:default}
+.menu .seg{display:flex;gap:4px}
+.menu .seg button{display:flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid transparent;border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:16px;cursor:pointer}
+.menu .seg button[aria-current="true"]{border-color:var(--hair);color:var(--paper)}
+.menu .seg button[aria-current="true"]:before{width:10px;height:6px;margin:-3px 8px 0 0}
 .menu-get{display:flex;height:48px;margin-top:8px;font-size:16px}
 
 /* Hero on a phone: the clip fills the top and fades into the page, the copy sits on the calm lower part. */
@@ -201,6 +220,9 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;margin-
 footer a{color:var(--muted);text-decoration:none}
 footer nav a{display:block;padding:11px 8px}
 footer a:hover{color:var(--paper)}
+.sprachen{margin:-4px 0 8px}
+.sprachen button{min-height:44px;padding:0 6px;border:0;background:none;color:var(--muted);font:inherit;cursor:pointer}
+.sprachen button[aria-current="true"]{color:var(--paper);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
 .fine{max-width:44em;margin:10px auto 0;font-size:12px;line-height:1.45}
 .fine a{text-decoration:underline}
 
@@ -277,7 +299,7 @@ footer a:hover{color:var(--paper)}
   .wall{padding:96px 0 104px}
   .more{padding-bottom:112px}
   .links{display:flex}
-  .tools .lang{display:block}
+  .tools .sprache{display:block}
   .cta{display:inline-flex}
   .burger,.menu,.nav.open .menu{display:none}
   .hero{padding-bottom:64px}
@@ -320,12 +342,12 @@ footer a:hover{color:var(--paper)}
     <a class="logo" href="./" aria-label="SlopeTrack"><svg class="glyph" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M212 592 L416 312 L812 752"/></svg><span>SLOPETRACK</span></a>
     <ul class="links"><li><a href="#funktionen" data-en="Features">Funktionen</a></li><li><a href="#freunde" data-en="Friends">Freunde</a></li><li><a href="#pistenplan" data-en="Piste maps">Pistenplan</a></li><li><a href="blog/">Blog</a></li><li><a href="support.html">Support</a></li></ul>
     <div class="tools">
-      <button class="lang" type="button" lang="en">EN</button>
+      <details class="sprache"><summary aria-label="Sprache: Deutsch"><span data-sprache-aktuell>DE</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></summary><div class="sprache-menu"><button type="button" data-sprache="de" lang="de">Deutsch</button><button type="button" data-sprache="en" lang="en">English</button></div></details>
       <a class="cta" href="https://apps.apple.com/app/id6827483140" data-en="Get the app">App laden</a>
       <button class="burger" id="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14"/></svg></button>
     </div>
   </div>
-  <ul class="menu" id="menu"><li><a href="#funktionen" data-en="Features">Funktionen</a></li><li><a href="#freunde" data-en="Friends">Freunde</a></li><li><a href="#pistenplan" data-en="Piste maps">Pistenplan</a></li><li><a href="blog/">Blog</a></li><li><a href="support.html">Support</a></li><li><button class="lang" data-long type="button" lang="en">English</button></li><li><a class="menu-get" href="https://apps.apple.com/app/id6827483140" data-en="Get the app">App laden</a></li></ul>
+  <ul class="menu" id="menu"><li><a href="#funktionen" data-en="Features">Funktionen</a></li><li><a href="#freunde" data-en="Friends">Freunde</a></li><li><a href="#pistenplan" data-en="Piste maps">Pistenplan</a></li><li><a href="blog/">Blog</a></li><li><a href="support.html">Support</a></li><li class="row"><span data-en="Language">Sprache</span><span class="seg"><button type="button" data-sprache="de" lang="de">Deutsch</button><button type="button" data-sprache="en" lang="en">English</button></span></li><li><a class="menu-get" href="https://apps.apple.com/app/id6827483140" data-en="Get the app">App laden</a></li></ul>
 </header>
 
 <main>
@@ -354,7 +376,7 @@ footer a:hover{color:var(--paper)}
 <div class="stats">
   <div><div class="num" data-en="1&nbsp;tap">1&nbsp;Klick</div><p data-en="starts your ski day">startet den Skitag</p></div>
   <div><div class="num" data-en="4,000+">4.000+</div><p data-en="resorts with piste maps">Skigebiete mit Pistenplan</p></div>
-  <div><div class="num">11</div><p data-en="languages">Sprachen</p></div>
+  <div><div class="num">21</div><p data-en="languages">Sprachen</p></div>
 </div>
 
 <section class="stage" id="stage">
@@ -462,7 +484,8 @@ footer a:hover{color:var(--paper)}
 </div>
 
 <footer>
-  <nav aria-label="Seiten"><a href="blog/">Blog</a><a href="support.html">Support</a><a href="privacy.html" data-en="Privacy">Datenschutz</a><a href="terms.html" data-en="Terms">Nutzung</a><a href="imprint.html" data-en="Legal notice">Impressum</a></nav>
+  <nav aria-label="Rechtliches"><a href="imprint.html" data-en="Legal notice">Impressum</a><a href="privacy.html" data-en="Privacy">Datenschutz</a><a href="terms.html" data-en="Terms of use">Nutzungsbedingungen</a><a href="support.html">Support</a></nav>
+  <p class="sprachen"><span data-en="Language">Sprache</span>: <button type="button" data-sprache="de" lang="de">Deutsch</button>·<button type="button" data-sprache="en" lang="en">English</button></p>
   <p>© 2026 TORCHTECHNOLOGY LTD · <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a></p>
   <p class="fine" data-en="App screens show sample data. Map data: © Apple, © <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors, OpenSkiMap.">App-Screens mit Beispieldaten. Kartendaten: © Apple, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende, OpenSkiMap.</p>
   <p class="fine" lang="en">Apple, the Apple logo, iPhone and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
@@ -482,7 +505,9 @@ function setLang(l){
   document.querySelectorAll('img[data-shot]').forEach(function(el){el.src='img/app/'+l+'/'+el.dataset.shot+'.webp';});
   document.querySelectorAll('img[data-badge]').forEach(function(el){el.src='img/badges/app-store-'+l+'.svg';});
   document.querySelectorAll('img[data-play-badge]').forEach(function(el){el.src='img/badges/google-play-'+l+'.png';});
-  document.querySelectorAll('.lang').forEach(function(t){var en=l==='en';t.textContent=t.hasAttribute('data-long')?(en?'Deutsch':'English'):(en?'DE':'EN');t.lang=en?'de':'en';});
+  document.querySelectorAll('[data-sprache-aktuell]').forEach(function(t){t.textContent=l.toUpperCase();});
+  document.querySelectorAll('.sprache summary').forEach(function(t){t.setAttribute('aria-label',l==='en'?'Language: English':'Sprache: Deutsch');});
+  document.querySelectorAll('[data-sprache]').forEach(function(b){b.setAttribute('aria-current',b.dataset.sprache===l?'true':'false');});
   document.title=l==='en'?'SlopeTrack – Ski tracker for iPhone, Apple Watch and Android':'SlopeTrack – Ski-Tracker für iPhone, Apple Watch und Android';
 }
 // Visitors from an ad (our ?ct= links, TikTok's ttclid) read the ad's question first; everyone else keeps „Tracke jede
@@ -499,7 +524,9 @@ function setLang(l){
 var q=/[?&]lang=(de|en)\b/.exec(location.search);
 var lang=q?q[1]:(localStorage.getItem('lang')||(/^de\b/i.test(navigator.language||'de')?'de':'en'));
 setLang(lang);
-document.querySelectorAll('.lang').forEach(function(t){t.addEventListener('click',function(){lang=lang==='en'?'de':'en';localStorage.setItem('lang',lang);setLang(lang);});});
+// Language menu (top bar), the row in the phone menu and the line in the foot: the current language is marked.
+document.querySelectorAll('[data-sprache]').forEach(function(b){b.addEventListener('click',function(){lang=b.dataset.sprache;try{localStorage.setItem('lang',lang);}catch(e){}setLang(lang);document.querySelectorAll('details.sprache[open]').forEach(function(x){x.open=false;});});});
+document.addEventListener('click',function(e){document.querySelectorAll('details.sprache[open]').forEach(function(x){if(!x.contains(e.target))x.open=false;});});
 
 // Top bar: solid once the page scrolls or the menu is open.
 var nav=document.getElementById('nav'),burger=document.getElementById('burger');
@@ -507,7 +534,7 @@ function navSolid(){nav.classList.toggle('solid',scrollY>24||nav.classList.conta
 function menu(open){nav.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);navSolid();}
 burger.addEventListener('click',function(){menu(!nav.classList.contains('open'));});
 document.getElementById('menu').addEventListener('click',function(e){if(e.target.closest('a'))menu(false);});
-addEventListener('keydown',function(e){if(e.key==='Escape')menu(false);});
+addEventListener('keydown',function(e){if(e.key==='Escape'){menu(false);document.querySelectorAll('details.sprache[open]').forEach(function(x){x.open=false;});}});
 addEventListener('scroll',navSolid,{passive:true});
 navSolid();
 

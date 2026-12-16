@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B0C0E">
+<meta name="theme-color" content="#0B1016">
 <title>SlopeTrack laden – Ski-Tracker</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="SlopeTrack misst deinen Skitag: Top-Speed, Höhenmeter und jede Abfahrt, automatisch.">
@@ -13,14 +13,16 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" as="image" href="/img/app/de/live.webp">
 <style>
-:root{--bg:#0B0C0E;--ink:#F4F1EA;--muted:#A9ABB2;--accent:#E3C88C;--hair:#2A2D33}
+@font-face{font-family:"Inter Display";font-weight:700;font-display:swap;src:url(/fonts/InterDisplay-Bold.woff2) format("woff2")}
+:root{--bg:#0B1016;--ink:#F3F7FA;--muted:#AAB8C3;--accent:#CAE8F6;--hair:#283744}
 *{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-align:center}
 main{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;margin:4px 0 22px}
-.brand strong{font-size:18px;letter-spacing:.02em}
-.mark{width:28px;height:28px;border-radius:8px;flex:none;background:#F4F1EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath d='M212 592 L416 312 L812 752' fill='none' stroke='%230B0C0E' stroke-width='96' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.brand span{font:700 13px/1 "Inter Display",-apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.16em}
+.glyph{width:22px;height:22px;flex:none}
+.glyph path{fill:none;stroke:currentColor;stroke-width:88;stroke-linecap:round;stroke-linejoin:round}
 h1{font-size:clamp(30px,8.5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
 .lead{font-size:17px;color:var(--muted);margin:0 auto 22px;max-width:400px}
 .badge{display:block;width:max-content;margin:0 auto}
@@ -29,21 +31,28 @@ h1{font-size:clamp(30px,8.5vw,40px);line-height:1.1;letter-spacing:-.02em;margin
 .badge.small{margin-top:12px}
 .free{font-size:14px;color:var(--muted);margin:10px 0 0}
 .shot{display:block;width:72%;max-width:300px;height:auto;border-radius:28px;margin:28px auto 0;border:1px solid var(--hair)}
-footer{margin-top:28px;color:var(--muted);font-size:13px}
-footer a{color:var(--muted);margin:0 8px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;line-height:1.5}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px}
+footer nav a{display:block;padding:11px 8px;font-size:14px;color:var(--muted);text-decoration:none}
+footer p{margin:4px 0 0}
+.fine{max-width:34em;margin:8px auto 0;font-size:11px}
 </style>
 <script src="/js/count.js" defer></script>
 </head>
 <body>
 <main>
-  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span><strong>SlopeTrack</strong></a>
+  <a class="brand" href="/" aria-label="SlopeTrack"><svg class="glyph" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M212 592 L416 312 L812 752"/></svg><span>SLOPETRACK</span></a>
   <h1 data-en="Your ski day.<br>Tracked live.">Dein Skitag.<br>Live getrackt.</h1>
   <p class="lead" data-en="Top speed, vertical and every run, automatically. And who in your group was fastest.">Top-Speed, Höhenmeter und jede Abfahrt, automatisch. Und wer von euch schneller war.</p>
   <a class="badge" id="first" href="https://apps.apple.com/app/id6827483140"><img id="firstimg" src="/img/badges/app-store-de.svg" alt="Laden im App Store" width="180" height="60"></a>
   <p class="free" data-en="Free to download">Kostenlos laden</p>
   <img class="shot" id="shot" src="/img/app/de/live.webp" alt="Live-Ansicht: 73 km/h Top-Speed, Tempo und Höhenmeter" width="640" height="1391">
   <a class="badge small" id="second" href="https://play.google.com/store/apps/details?id=de.torchtechnology.slopetrack"><img id="secondimg" src="/img/badges/google-play-de.png" alt="Jetzt bei Google Play" width="148" height="44"></a>
-  <footer><a href="/imprint.html" data-en="Imprint">Impressum</a><a href="/privacy.html" data-en="Privacy">Datenschutz</a></footer>
+  <footer>
+    <nav aria-label="Rechtliches"><a href="/imprint.html" data-en="Legal notice">Impressum</a><a href="/privacy.html" data-en="Privacy">Datenschutz</a><a href="/terms.html" data-en="Terms of use">Nutzungsbedingungen</a><a href="/support.html">Support</a></nav>
+    <p>© 2026 TORCHTECHNOLOGY LTD</p>
+    <p class="fine" lang="en">Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </footer>
 </main>
 <script>
 (function(){
