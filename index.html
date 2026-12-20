@@ -542,14 +542,28 @@ navSolid();
 
 // Clips: no sound, loaded shortly before they come into view, only the visible ones play.
 // Reduced motion or Save-Data: posters only.
-var quiet=matchMedia('(prefers-reduced-motion:reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
+// In-app browsers on iPhone/iPad (TikTok, Instagram, Facebook …) are app web views that usually can't play
+// inline: the first touch would throw each clip into the full-screen player (TikTok, 2026-12-20). Posters only there.
+var ua=navigator.userAgent;
+var ios=/iP(hone|od|ad)/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+var inapp=ios&&(!/Safari\//.test(ua)||/musical_ly|BytedanceWebview|TikTok|Instagram|FBAN|FBAV|FB_IAB|Snapchat/i.test(ua));
+var quiet=inapp||matchMedia('(prefers-reduced-motion:reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
 var wide=matchMedia('(min-aspect-ratio:1/1)').matches;
 var want=new Set();
 function load(v){if(quiet||v.getAttribute('src'))return;v.preload='auto';v.src=wide&&v.dataset.wide||v.dataset.src;}
 function play(v){if(quiet)return;load(v);var p=v.play();if(p)p.catch(function(){});}
 function on(v){want.add(v);play(v);}
 function off(v){want.delete(v);v.pause();}
-document.querySelectorAll('video').forEach(function(v){v.addEventListener('playing',function(){v.classList.add('on');});});
+document.querySelectorAll('video').forEach(function(v){
+  v.addEventListener('playing',function(){v.classList.add('on');});
+  // Safety net for any other web view: a clip that opens full screen on its own goes back to the poster and
+  // all clips stay still for the rest of the visit.
+  v.addEventListener('webkitbeginfullscreen',function(){
+    quiet=true;want.clear();
+    document.querySelectorAll('video').forEach(function(x){x.pause();x.classList.remove('on');});
+    setTimeout(function(){try{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen();}catch(e){}},0);
+  });
+});
 // Low Power Mode blocks autoplay until the first touch; in-app browsers pause when the page returns.
 function kick(){want.forEach(play);}
 addEventListener('touchend',kick,{once:true,passive:true});
