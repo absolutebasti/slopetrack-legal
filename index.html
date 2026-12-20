@@ -510,10 +510,12 @@ function setLang(l){
   document.querySelectorAll('[data-sprache]').forEach(function(b){b.setAttribute('aria-current',b.dataset.sprache===l?'true':'false');});
   document.title=l==='en'?'SlopeTrack – Ski tracker for iPhone, Apple Watch and Android':'SlopeTrack – Ski-Tracker für iPhone, Apple Watch und Android';
 }
-// Visitors from an ad (our ?ct= links, TikTok's ttclid) read the ad's question first; everyone else keeps „Tracke jede
-// Abfahrt.“ (founder 2026-11-22, „A“). PostHog gets the version as „hero“ (js/count.js).
+// Profile links carry a store campaign tag but keep the organic headline.
+var campaignParams=new URLSearchParams(location.search);
+var campaignTag=(campaignParams.get('ct')||campaignParams.get('utm_campaign')||'').replace(/[^\w.-]/g,'').slice(0,40);
+var profileLink=/^bio_(ig_de|ig_en|tiktok|youtube)$/.test(campaignTag) && !campaignParams.has('ttclid');
 (function(){
-  var ad=/[?&](ct|utm_campaign|ttclid)=/.test(location.search);
+  var ad=!profileLink && /[?&](ct|utm_campaign|ttclid)=/.test(location.search);
   document.documentElement.dataset.hero=ad?'duel':'track';
   if(!ad)return;
   var h=document.querySelector('.hero h1'),l=document.querySelector('.hero .lead');
@@ -578,13 +580,13 @@ if(/Android/i.test(navigator.userAgent)){
   var pb=document.querySelector('#getbar .badge'),pi=pb&&pb.querySelector('img');
   if(pi){pb.href='https://play.google.com/store/apps/details?id=de.torchtechnology.slopetrack';pi.removeAttribute('data-badge');pi.setAttribute('data-play-badge','');pi.alt='Jetzt bei Google Play';pi.dataset.enAlt='Get it on Google Play';pi.dataset.deAlt='Jetzt bei Google Play';pi.width=148;pi.src='img/badges/google-play-'+(document.documentElement.lang==='en'?'en':'de')+'.png';}
 }
-// Campaign tag from ads (?ct=meta_tirol): App Store links carry pt+ct, so App Store Connect counts downloads per
-// campaign; Google Play links carry the same as install referrer (Play Console › acquisition by UTM campaign).
+// Preserve the same campaign tag in both stores and PostHog (js/count.js).
 (function(){
-  var p=new URLSearchParams(location.search),ct=(p.get('ct')||p.get('utm_campaign')||'').replace(/[^\w.-]/g,'').slice(0,40);
+  var ct=campaignTag;
   if(!ct)return;
   document.querySelectorAll('a[href="https://apps.apple.com/app/id6827483140"]').forEach(function(a){a.href='https://apps.apple.com/app/id6827483140?pt=129684961&ct='+ct+'&mt=8';});
-  document.querySelectorAll('a[href="https://play.google.com/store/apps/details?id=de.torchtechnology.slopetrack"]').forEach(function(a){a.href+='&referrer='+encodeURIComponent('utm_source=website&utm_medium=ad&utm_campaign='+ct);});
+  var referrer='utm_source=website&utm_medium='+(profileLink?'social':'ad')+'&utm_campaign='+ct;
+  document.querySelectorAll('a[href="https://play.google.com/store/apps/details?id=de.torchtechnology.slopetrack"]').forEach(function(a){a.href+='&referrer='+encodeURIComponent(referrer);});
 })();
 // Phone bar and desktop QR: shown while no page badge is on screen, so never at the same time as the hero or end badge.
 var bar=document.getElementById('getbar'),dock=document.getElementById('dock'),seen=new Set();
