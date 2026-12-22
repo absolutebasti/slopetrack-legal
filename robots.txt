@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://slopetrack.torchtechnology.de/sitemap.xml
+Sitemap: https://powdertrack.torchtechnology.de/sitemap.xml
